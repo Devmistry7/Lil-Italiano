@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-sans;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-dominos-red hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-200 transform hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-dominos-blue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-200 transform hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-dominos-red text-dominos-red hover:bg-dominos-red hover:text-white font-bold py-3 px-6 rounded-full transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl;
+    transition-property: transform, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+
+  .section-title {
+    @apply text-3xl font-black text-dominos-dark mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-gray-500 text-lg mb-8;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #E31837 #f5f5f5;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f5f5f5;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #E31837;
+    border-radius: 3px;
+  }
+}
+
+/* Cart sidebar overlay */
+.cart-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.cart-drawer {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Order tracker pulse */
+@keyframes tracker-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 24, 55, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(227, 24, 55, 0); }
+}
+
+.tracker-active {
+  animation: tracker-pulse 1.5s ease-in-out infinite;
+}
+
+/* Pizza builder step indicator */
+.step-active {
+  @apply bg-dominos-red text-white;
+}
+
+.step-complete {
+  @apply bg-green-500 text-white;
+}
+
+.step-pending {
+  @apply bg-gray-200 text-gray-500;
+}
