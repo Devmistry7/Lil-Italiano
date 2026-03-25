@@ -72,7 +72,7 @@ export function CartProvider({ children }) {
   }, [state])
 
   const subtotal = state.items.reduce((sum, item) => sum + item.price * item.qty, 0)
-  const deliveryFee = state.orderType === 'delivery' ? (subtotal > 0 ? 3.99 : 0) : 0
+  const deliveryFee = state.orderType === 'delivery' ? (subtotal > 0 ? 99 : 0) : 0
   const taxRate = 0.08
   let discountAmount = 0
   if (state.coupon) {

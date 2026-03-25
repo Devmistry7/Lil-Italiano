@@ -90,7 +90,7 @@ export default function MenuItemCard({ item }) {
         )}
 
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
-          <span className="font-black text-dominos-dark text-lg">${item.price.toFixed(2)}</span>
+          <span className="font-black text-dominos-dark text-lg">₹{item.price.toFixed(0)}</span>
           <div className="flex gap-2">
             {item.isCustomizable && (
               <Link

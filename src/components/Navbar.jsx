@@ -23,11 +23,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-            <div className="w-10 h-10 bg-dominos-red rounded-full flex items-center justify-center">
-              <span className="text-white font-black text-lg">D</span>
-            </div>
+            <img src="/lil-italiano-logo.svg" alt="Lil Italiano" className="h-12 w-auto" />
             <div className="hidden sm:block">
-              <span className="text-white font-black text-xl tracking-tight">DOMINO'S</span>
+              <span className="text-white font-black text-lg tracking-tight">LIL ITALIANO</span>
               <span className="text-dominos-red text-xs block -mt-1 font-semibold tracking-widest">PIZZA</span>
             </div>
           </Link>

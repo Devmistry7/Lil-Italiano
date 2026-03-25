@@ -5,7 +5,6 @@ import { deals } from '../data/dealsData'
 import { popularItems, categories } from '../data/menuData'
 import DealCard from '../components/DealCard'
 import MenuItemCard from '../components/MenuItemCard'
-import Pizza3D from '../components/Pizza3D'
 
 function HowToOrderStep({ number, icon, title, desc }) {
   return (
@@ -80,10 +79,6 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="hidden lg:flex flex-shrink-0 items-center justify-center">
-              <Pizza3D />
             </div>
           </div>
         </div>

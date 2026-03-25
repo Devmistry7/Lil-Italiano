@@ -7,7 +7,7 @@ import {
 } from '../data/menuData'
 import { useCart } from '../context/CartContext'
 
-const BASE_PRICE = 10.99
+const BASE_PRICE = 911
 
 const STEPS = [
   { id: 0, label: 'Size', icon: '📏' },
@@ -139,7 +139,7 @@ export default function PizzaBuilder() {
                             <p className="font-bold text-gray-900">{s.label} {s.inches}</p>
                             <p className="text-xs text-gray-500">{s.description}</p>
                             <p className="text-sm font-bold text-dominos-red mt-1">
-                              {s.priceModifier === 0 ? 'Base price' : `+$${s.priceModifier.toFixed(2)}`}
+                              {s.priceModifier === 0 ? 'Base price' : `+₹${s.priceModifier.toFixed(0)}`}
                             </p>
                           </div>
                         </div>
@@ -163,7 +163,7 @@ export default function PizzaBuilder() {
                           </div>
                           {c.priceModifier && (
                             <span className="text-dominos-red font-bold text-sm ml-4 flex-shrink-0">
-                              +${c.priceModifier.toFixed(2)}
+                              +₹{c.priceModifier.toFixed(0)}
                             </span>
                           )}
                         </div>
@@ -206,7 +206,7 @@ export default function PizzaBuilder() {
                       <OptionCard key={a.id} selected={cheeseAmount.id === a.id} onClick={() => setCheeseAmount(a)}>
                         <p className="font-bold text-gray-900 text-sm text-center">{a.label}</p>
                         {a.priceModifier && (
-                          <p className="text-xs text-dominos-red text-center mt-1">+${a.priceModifier.toFixed(2)}</p>
+                          <p className="text-xs text-dominos-red text-center mt-1">+₹{a.priceModifier.toFixed(0)}</p>
                         )}
                       </OptionCard>
                     ))}
@@ -324,37 +324,37 @@ export default function PizzaBuilder() {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between text-gray-600">
                   <span>Base price</span>
-                  <span>${BASE_PRICE.toFixed(2)}</span>
+                  <span>₹{BASE_PRICE.toFixed(0)}</span>
                 </div>
                 {size.priceModifier > 0 && (
                   <div className="flex justify-between text-gray-600">
                     <span>Size ({size.label})</span>
-                    <span>+${size.priceModifier.toFixed(2)}</span>
+                    <span>+₹{size.priceModifier.toFixed(0)}</span>
                   </div>
                 )}
                 {crustExtra > 0 && (
                   <div className="flex justify-between text-gray-600">
                     <span>Stuffed Crust</span>
-                    <span>+${crustExtra.toFixed(2)}</span>
+                    <span>+₹{crustExtra.toFixed(0)}</span>
                   </div>
                 )}
                 {cheeseExtra > 0 && (
                   <div className="flex justify-between text-gray-600">
                     <span>Extra Cheese</span>
-                    <span>+${cheeseExtra.toFixed(2)}</span>
+                    <span>+₹{cheeseExtra.toFixed(0)}</span>
                   </div>
                 )}
                 {toppings.length > 0 && (
                   <div className="flex justify-between text-gray-600">
                     <span>Toppings ({toppings.length})</span>
-                    <span>+${toppingPrice.toFixed(2)}</span>
+                    <span>+₹{toppingPrice.toFixed(0)}</span>
                   </div>
                 )}
               </div>
 
               <div className="border-t mt-3 pt-3 flex justify-between font-black text-lg">
                 <span>Total</span>
-                <span className="text-dominos-red">${totalPrice.toFixed(2)}</span>
+                <span className="text-dominos-red">₹{totalPrice.toFixed(0)}</span>
               </div>
 
               <div className="mt-4 space-y-2 text-xs text-gray-500">

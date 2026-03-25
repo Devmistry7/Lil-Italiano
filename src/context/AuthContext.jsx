@@ -7,25 +7,25 @@ const mockOrderHistory = [
     id: 'ORD-001',
     date: '2024-11-15',
     items: ['Pepperoni Pizza (Large)', 'Buffalo Wings (8pc)', 'Coke (2L)'],
-    total: 32.47,
+    total: 599,
     status: 'Delivered',
-    address: '123 Main St, New York, NY 10001',
+    address: '123 MG Road, Bangalore, Karnataka 560001',
   },
   {
     id: 'ORD-002',
     date: '2024-10-28',
     items: ['ExtravaganZZa Feast (Large)', 'Stuffed Cheesy Bread', 'Chocolate Lava Crunch Cake'],
-    total: 28.96,
+    total: 529,
     status: 'Delivered',
-    address: '123 Main St, New York, NY 10001',
+    address: '123 MG Road, Bangalore, Karnataka 560001',
   },
   {
     id: 'ORD-003',
     date: '2024-09-10',
     items: ['Chicken Bacon Ranch Pizza (Medium)', 'Boneless Chicken (8pc)'],
-    total: 22.98,
+    total: 419,
     status: 'Delivered',
-    address: '456 Oak Ave, Brooklyn, NY 11201',
+    address: '456 Brigade Road, Bangalore, Karnataka 560025',
   },
 ]
 
@@ -54,9 +54,9 @@ export function AuthProvider({ children }) {
     const userData = {
       name: email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
       email,
-      phone: '+1 (555) 123-4567',
+      phone: '+91 98765 43210',
       addresses: [
-        { id: 1, label: 'Home', street: '123 Main St', city: 'New York', state: 'NY', zip: '10001' },
+        { id: 1, label: 'Home', street: '123 MG Road', city: 'Bangalore', state: 'Karnataka', pincode: '560001' },
       ],
       orderHistory: mockOrderHistory,
     }
@@ -70,7 +70,7 @@ export function AuthProvider({ children }) {
     const userData = {
       name,
       email,
-      phone: phone || '+1 (555) 000-0000',
+      phone: phone || '+91 98765 00000',
       addresses: [],
       orderHistory: [],
     }

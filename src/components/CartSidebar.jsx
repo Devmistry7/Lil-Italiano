@@ -123,7 +123,7 @@ export default function CartSidebar() {
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-dominos-dark">
-                          ${(item.price * item.qty).toFixed(2)}
+                          ₹{(item.price * item.qty).toFixed(0)}
                         </span>
                         <button
                           onClick={() => removeItem(item.cartId)}
@@ -176,27 +176,27 @@ export default function CartSidebar() {
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(0)}</span>
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between text-green-600 font-semibold">
                   <span>Discount</span>
-                  <span>-${discountAmount.toFixed(2)}</span>
+                  <span>-₹{discountAmount.toFixed(0)}</span>
                 </div>
               )}
               {orderType === 'delivery' && (
                 <div className="flex justify-between text-gray-600">
                   <span>Delivery Fee</span>
-                  <span>${deliveryFee.toFixed(2)}</span>
+                  <span>₹{deliveryFee.toFixed(0)}</span>
                 </div>
               )}
               <div className="flex justify-between text-gray-600">
                 <span>Tax</span>
-                <span>${tax.toFixed(2)}</span>
+                <span>₹{tax.toFixed(0)}</span>
               </div>
               <div className="flex justify-between text-gray-900 font-black text-base border-t pt-2">
                 <span>Total</span>
-                <span>${total.toFixed(2)}</span>
+                <span>₹{total.toFixed(0)}</span>
               </div>
             </div>
 
@@ -206,7 +206,7 @@ export default function CartSidebar() {
               onClick={closeCart}
               className="block w-full text-center btn-primary py-3"
             >
-              Checkout — ${total.toFixed(2)}
+              Checkout — ₹{total.toFixed(0)}
             </Link>
             <Link
               to="/cart"

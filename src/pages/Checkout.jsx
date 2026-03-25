@@ -5,9 +5,9 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 
 const stores = [
-  { id: 1, name: 'Downtown - 5th Ave', address: '123 5th Ave, New York, NY 10001', distance: '0.4 mi' },
-  { id: 2, name: 'Midtown - Times Square', address: '456 Broadway, New York, NY 10036', distance: '1.2 mi' },
-  { id: 3, name: 'Brooklyn Heights', address: '789 Atlantic Ave, Brooklyn, NY 11201', distance: '2.8 mi' },
+  { id: 1, name: 'Delhi - Connaught Place', address: 'CP House, Connaught Place, New Delhi, Delhi 110001', distance: '0.5 km' },
+  { id: 2, name: 'Mumbai - Bandra', address: 'Bandra East, Mumbai, Maharashtra 400051', distance: '1.2 km' },
+  { id: 3, name: 'Bangalore - Indiranagar', address: 'Indiranagar, Bangalore, Karnataka 560038', distance: '2.8 km' },
 ]
 
 export default function Checkout() {
@@ -19,8 +19,8 @@ export default function Checkout() {
     street: user?.addresses?.[0]?.street || '',
     apt: '',
     city: user?.addresses?.[0]?.city || '',
-    state: user?.addresses?.[0]?.state || 'NY',
-    zip: user?.addresses?.[0]?.zip || '',
+    state: user?.addresses?.[0]?.state || 'Delhi',
+    pincode: user?.addresses?.[0]?.pincode || '',
   })
   const [selectedStore, setSelectedStore] = useState(stores[0].id)
   const [paymentMethod, setPaymentMethod] = useState('card')
@@ -33,7 +33,7 @@ export default function Checkout() {
     if (orderType === 'delivery') {
       if (!address.street) errs.street = 'Street address is required'
       if (!address.city) errs.city = 'City is required'
-      if (!address.zip) errs.zip = 'ZIP code is required'
+      if (!address.pincode) errs.pincode = 'Pincode is required'
     }
     if (paymentMethod === 'card') {
       if (!card.number || card.number.replace(/\s/g, '').length < 16) errs.cardNumber = 'Valid card number required'
@@ -132,27 +132,27 @@ export default function Checkout() {
                       {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">State</label>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">State/Territory</label>
                       <select
                         value={address.state}
                         onChange={e => setAddress(a => ({ ...a, state: e.target.value }))}
                         className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-dominos-red bg-white"
                       >
-                        {['NY', 'CA', 'TX', 'FL', 'IL', 'PA', 'OH', 'GA', 'NC', 'MI'].map(s => (
+                        {['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'].map(s => (
                           <option key={s}>{s}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">ZIP Code *</label>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Pincode *</label>
                       <input
                         type="text"
-                        value={address.zip}
-                        onChange={e => setAddress(a => ({ ...a, zip: e.target.value.slice(0, 5) }))}
-                        placeholder="10001"
-                        className={`w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-dominos-red ${errors.zip ? 'border-red-400' : 'border-gray-300'}`}
+                        value={address.pincode}
+                        onChange={e => setAddress(a => ({ ...a, pincode: e.target.value.slice(0, 6) }))}
+                        placeholder="110001"
+                        className={`w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-dominos-red ${errors.pincode ? 'border-red-400' : 'border-gray-300'}`}
                       />
-                      {errors.zip && <p className="text-red-500 text-xs mt-1">{errors.zip}</p>}
+                      {errors.pincode && <p className="text-red-500 text-xs mt-1">{errors.pincode}</p>}
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1">Delivery Instructions</label>
@@ -282,7 +282,7 @@ export default function Checkout() {
                 {paymentMethod === 'cash' && (
                   <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
                     <p className="font-semibold">💡 Pay with cash when your order arrives.</p>
-                    <p className="mt-1 text-yellow-600">Please have exact change ready: <strong>${total.toFixed(2)}</strong></p>
+                    <p className="mt-1 text-yellow-600">Please have exact change ready: <strong>₹{total.toFixed(0)}</strong></p>
                   </div>
                 )}
               </div>
@@ -300,7 +300,7 @@ export default function Checkout() {
                         {item.qty}x {item.name}
                         {item.size ? ` (${item.size})` : ''}
                       </span>
-                      <span className="font-semibold flex-shrink-0">${(item.price * item.qty).toFixed(2)}</span>
+                      <span className="font-semibold flex-shrink-0">₹{(item.price * item.qty).toFixed(0)}</span>
                     </div>
                   ))}
                 </div>
@@ -308,27 +308,27 @@ export default function Checkout() {
                 <div className="border-t pt-3 space-y-2 text-sm">
                   <div className="flex justify-between text-gray-600">
                     <span>Subtotal</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span>₹{subtotal.toFixed(0)}</span>
                   </div>
                   {discountAmount > 0 && (
                     <div className="flex justify-between text-green-600 font-semibold">
                       <span>Discount</span>
-                      <span>-${discountAmount.toFixed(2)}</span>
+                      <span>-₹{discountAmount.toFixed(0)}</span>
                     </div>
                   )}
                   {orderType === 'delivery' && (
                     <div className="flex justify-between text-gray-600">
                       <span>Delivery Fee</span>
-                      <span>${deliveryFee.toFixed(2)}</span>
+                      <span>₹{deliveryFee.toFixed(0)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-gray-600">
                     <span>Tax</span>
-                    <span>${tax.toFixed(2)}</span>
+                    <span>₹{tax.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between font-black text-lg border-t pt-2">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>₹{total.toFixed(0)}</span>
                   </div>
                 </div>
 
@@ -347,7 +347,7 @@ export default function Checkout() {
                   ) : (
                     <>
                       <FiLock size={16} />
-                      Place Order — ${total.toFixed(2)}
+                      Place Order — ₹{total.toFixed(0)}
                     </>
                   )}
                 </button>

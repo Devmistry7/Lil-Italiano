@@ -58,11 +58,11 @@ export default function Signup() {
         <div className="bg-white rounded-3xl shadow-xl p-8">
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-dominos-red rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-black text-2xl">D</span>
+            <div className="w-16 h-16 mx-auto mb-4">
+              <img src="/lil-italiano-logo.svg" alt="Lil Italiano" className="h-full w-full object-contain" />
             </div>
             <h1 className="text-2xl font-black text-gray-900">Create Account</h1>
-            <p className="text-gray-500 mt-1">Join millions of pizza lovers</p>
+            <p className="text-gray-500 mt-1">Join millions of pizza lovers at Lil Italiano</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">

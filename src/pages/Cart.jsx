@@ -201,27 +201,27 @@ export default function Cart() {
               <div className="space-y-2.5 text-sm">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(0)}</span>
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-green-600 font-semibold">
                     <span>Discount</span>
-                    <span>-${discountAmount.toFixed(2)}</span>
+                    <span>-₹{discountAmount.toFixed(0)}</span>
                   </div>
                 )}
                 {orderType === 'delivery' && (
                   <div className="flex justify-between text-gray-600">
                     <span>Delivery Fee</span>
-                    <span>{deliveryFee > 0 ? `$${deliveryFee.toFixed(2)}` : 'Free'}</span>
+                    <span>{deliveryFee > 0 ? `₹${deliveryFee.toFixed(0)}` : 'Free'}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-gray-600">
                   <span>Tax (8%)</span>
-                  <span>${tax.toFixed(2)}</span>
+                  <span>₹{tax.toFixed(0)}</span>
                 </div>
                 <div className="flex justify-between font-black text-lg border-t pt-3">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{total.toFixed(0)}</span>
                 </div>
               </div>
 

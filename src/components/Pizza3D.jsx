@@ -17,29 +17,33 @@ export default function Pizza3D() {
     { emoji: '🍄', tilt: 80, duration: '7s', delay: '-1.5s', radius: 152 },
   ]
   const steamParticles = [
-    { left: '44%', delay: '0s', dur: '2.2s', size: 7 },
-    { left: '50%', delay: '0.5s', dur: '2.5s', size: 5 },
-    { left: '56%', delay: '1s', dur: '2s', size: 8 },
-    { left: '41%', delay: '1.4s', dur: '2.8s', size: 4 },
-    { left: '60%', delay: '0.8s', dur: '2.3s', size: 6 },
-    { left: '47%', delay: '1.8s', dur: '2.1s', size: 5 },
-    { left: '53%', delay: '0.3s', dur: '2.6s', size: 7 },
+    { left: '44%', delay: '0s', dur: '3.2s', size: 8 },
+    { left: '50%', delay: '0.3s', dur: '3.8s', size: 6 },
+    { left: '56%', delay: '0.6s', dur: '3.5s', size: 9 },
+    { left: '41%', delay: '0.9s', dur: '4s', size: 5 },
+    { left: '60%', delay: '0.2s', dur: '3.3s', size: 7 },
+    { left: '47%', delay: '1.1s', dur: '3.7s', size: 6 },
+    { left: '53%', delay: '0.5s', dur: '3.9s', size: 8 },
   ]
 
   return (
     <>
       <style>{`
         @keyframes p3d-spin {
-          from { transform: perspective(650px) rotateX(28deg) rotateY(0deg); }
-          to   { transform: perspective(650px) rotateX(28deg) rotateY(360deg); }
+          from { transform: perspective(1000px) rotateX(28deg) rotateY(0deg); }
+          to   { transform: perspective(1000px) rotateX(28deg) rotateY(360deg); }
         }
         @keyframes p3d-float {
           0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-18px); }
+          50%       { transform: translateY(-24px); }
         }
         @keyframes p3d-glow {
-          0%, 100% { opacity: 0.55; transform: scale(1); }
-          50%       { opacity: 0.85; transform: scale(1.12); }
+          0%, 100% { opacity: 0.5; transform: scale(0.95); filter: blur(20px); }
+          50%       { opacity: 0.75; transform: scale(1.15); filter: blur(24px); }
+        }
+        @keyframes p3d-glow-inner {
+          0%, 100% { opacity: 0.35; transform: scale(0.85); }
+          50%       { opacity: 0.6; transform: scale(1.05); }
         }
         @keyframes p3d-orbit {
           from { transform: var(--p3d-orbit-start); }
@@ -47,34 +51,50 @@ export default function Pizza3D() {
         }
         @keyframes p3d-steam {
           0%   { opacity: 0; transform: translateY(0) scale(1); }
-          30%  { opacity: 0.6; }
-          100% { opacity: 0; transform: translateY(-55px) scale(1.8); }
+          20%  { opacity: 0.7; }
+          100% { opacity: 0; transform: translateY(-65px) scale(2); }
+        }
+        @keyframes p3d-shine {
+          0%, 100% { opacity: 0; }
+          50% { opacity: 0.4; }
         }
       `}</style>
 
       {/* Outer float wrapper */}
       <div style={{ animation: 'p3d-float 4.5s ease-in-out infinite', position: 'relative', width: 320, height: 320 }}>
 
-        {/* Ambient glow */}
+        {/* Enhanced ambient glow with multiple layers */}
         <div style={{
           position: 'absolute', top: '50%', left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: 260, height: 120,
-          background: 'radial-gradient(ellipse, rgba(227,24,55,0.55) 0%, transparent 70%)',
+          width: 300, height: 140,
+          background: 'radial-gradient(ellipse, rgba(227,24,55,0.65) 0%, transparent 75%)',
           borderRadius: '50%',
-          filter: 'blur(18px)',
+          filter: 'blur(32px)',
           animation: 'p3d-glow 3s ease-in-out infinite',
           zIndex: 0,
+        }} />
+        
+        {/* Inner glow layer */}
+        <div style={{
+          position: 'absolute', top: '50%', left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: 200, height: 100,
+          background: 'radial-gradient(ellipse, rgba(255,100,100,0.4) 0%, transparent 70%)',
+          borderRadius: '50%',
+          filter: 'blur(20px)',
+          animation: 'p3d-glow-inner 3.5s ease-in-out infinite',
+          zIndex: 1,
         }} />
 
         {/* Steam particles */}
         {steamParticles.map((s, i) => (
           <div key={i} style={{
-            position: 'absolute', top: '18%', left: s.left,
+            position: 'absolute', top: '16%', left: s.left,
             width: s.size, height: s.size,
             borderRadius: '50%',
-            background: 'rgba(255,255,255,0.75)',
-            filter: 'blur(2px)',
+            background: 'rgba(255,255,255,0.85)',
+            filter: 'blur(3px) drop-shadow(0 2px 8px rgba(255,255,255,0.4))',
             animation: `p3d-steam ${s.dur} ease-out ${s.delay} infinite`,
             zIndex: 10,
           }} />
@@ -87,35 +107,34 @@ export default function Pizza3D() {
             width: 0, height: 0,
             '--p3d-orbit-start': `rotateX(${o.tilt}deg) rotateY(0deg) translateX(${o.radius}px)`,
             '--p3d-orbit-end': `rotateX(${o.tilt}deg) rotateY(360deg) translateX(${o.radius}px)`,
-            animation: `p3d-orbit ${o.duration} linear ${o.delay} infinite`,
+            animation: `p3d-orbit ${o.duration} cubic-bezier(0.25, 0.46, 0.45, 0.94) ${o.delay} infinite`,
             transformStyle: 'preserve-3d',
             zIndex: 5,
           }}>
             <span style={{
               position: 'absolute',
               transform: 'translate(-50%, -50%)',
-              fontSize: 22,
-              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))',
+              fontSize: 24,
+              filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.6)) drop-shadow(0 0 4px rgba(255,255,255,0.3))',
             }}>{o.emoji}</span>
           </div>
         ))}
 
-        {/* Spinning pizza disc */}
-        <div style={{
-          position: 'absolute', top: '50%', left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 220, height: 220,
-          animation: 'p3d-spin 9s linear infinite',
-          transformStyle: 'preserve-3d',
-          zIndex: 6,
-        }}>
+        
+          {/* Pizza container with enhanced 3D spinning */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            animation: 'p3d-spin 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite',
+            transformStyle: 'preserve-3d',
+            filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(227,24,55,0.3))',
+          }}>
           {/* Layer 0 — Crust */}
           <div style={{
             position: 'absolute', inset: 0,
             borderRadius: '50%',
             background: 'conic-gradient(#c97c3a 0deg, #a85e28 45deg, #c97c3a 90deg, #b56b30 135deg, #c97c3a 180deg, #a85e28 225deg, #c97c3a 270deg, #b56b30 315deg, #c97c3a 360deg)',
             transform: 'translateZ(0px)',
-            boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
+            boxShadow: '0 12px 40px rgba(0,0,0,0.7) inset, -8px -8px 20px rgba(0,0,0,0.4)',
           }} />
           {/* Layer 1 — Sauce */}
           <div style={{
@@ -175,8 +194,9 @@ export default function Pizza3D() {
               }} />
             ))}
           </div>
+          </div>
         </div>
-      </div>
+      
     </>
   )
 }
